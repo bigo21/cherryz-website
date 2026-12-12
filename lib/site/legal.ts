@@ -13,15 +13,12 @@ export const LEGAL = {
   rccmRegistry: "Registre du Commerce et du Crédit Mobilier de Yaoundé",
   /** Address where people exercise their rights, as on business.umdeny.com. */
   privacyEmail: "support@umdeny.com",
-  /** How Cherryz relates to Umdeny SARL (brand, activity, partner?): stated nowhere yet. */
-  cherryzRelation: TODO,
-  /** How long a client's data is kept once the relationship ends (Umdeny: 5 years). */
-  clientRetention: TODO,
+  /** How Cherryz relates to Umdeny SARL (Loïc, 12 Dec. 2026). */
+  cherryzRelation: "un projet",
+  /** How long a client's data is kept once the relationship ends, as for Umdeny. */
+  clientRetention: "5 ans",
   updatedAt: "12 décembre 2026",
 } as const;
 
 /** URL of the privacy policy, linked from the footer and the forms. */
 export const PRIVACY_HREF = "/politique-de-confidentialite";
-
-/** Whether every fact has been filled in. */
-export const legalComplete = Object.values(LEGAL).every((v) => v !== TODO);

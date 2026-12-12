@@ -155,7 +155,7 @@ export default function PolitiqueDeConfidentialite() {
       <Section title="Transferts hors du Cameroun">
         <p className="m-0">
           Plusieurs de ces prestataires traitent des données hors du Cameroun, notamment
-          aux États-Unis. Nous ne recourons qu&apos;à des prestataires liés par un
+          dans l&apos;Union européenne et aux États-Unis. Nous ne recourons qu&apos;à des prestataires liés par un
           engagement contractuel de protection des données, et nous accomplissons auprès
           de l&apos;autorité camerounaise de protection des données les formalités que la
           loi n° 2024/017 prévoit pour ces transferts.
