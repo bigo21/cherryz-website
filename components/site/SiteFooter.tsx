@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CAL_IP, CAL_WIFI, CONTACT, NAV_LINKS, QUOTE } from "@/lib/site/site";
+import { CONTACT, NAV_LINKS, QUOTE, RDV } from "@/lib/site/site";
 import FooterPhone from "./FooterPhone";
 import {
   CalendarIcon,
@@ -60,14 +60,14 @@ export default function SiteFooter() {
                 <ClipboardIcon className="mr-1 inline-block align-[-0.14em]" /> Devis
                 WiFi Zone
               </Link>
-              <a href={CAL_IP} target="_blank" rel="noopener noreferrer" className={linkCls}>
+              <Link href={RDV.ip} className={linkCls}>
                 <CalendarIcon className="mr-1 inline-block align-[-0.14em]" /> Appel
                 Internet B2B
-              </a>
-              <a href={CAL_WIFI} target="_blank" rel="noopener noreferrer" className={linkCls}>
+              </Link>
+              <Link href={RDV.wifi} className={linkCls}>
                 <CalendarIcon className="mr-1 inline-block align-[-0.14em]" /> Appel
                 WiFi Zone
-              </a>
+              </Link>
             </div>
           </div>
 

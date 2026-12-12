@@ -6,7 +6,7 @@ import SectionEyebrow from "@/components/site/SectionEyebrow";
 import FinalCta from "@/components/site/FinalCta";
 import Reveal from "@/components/site/Reveal";
 import Image from "next/image";
-import { CAL_WIFI, QUOTE, QUOTE_LABEL } from "@/lib/site/site";
+import { RDV, QUOTE, QUOTE_LABEL } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: "WiFi Zone monétisable clé en main | Cherryz",
@@ -308,9 +308,9 @@ export default function WifiZone() {
             <Link href={QUOTE.wifi} className={btnPrimary}>
               Lancer mon projet WiFi Zone →
             </Link>
-            <a href={CAL_WIFI} target="_blank" rel="noopener noreferrer" className={btnGhost}>
+            <Link href={RDV.wifi} className={btnGhost}>
               Préférer un appel →
-            </a>
+            </Link>
           </>
         }
       />

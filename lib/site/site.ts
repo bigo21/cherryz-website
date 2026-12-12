@@ -1,10 +1,47 @@
-// Shared site constants (contact, RDV links, navigation).
+// Shared site constants (contact, booking calendars, navigation).
 
-export const CAL_IP = "https://cal.com/vireel/cherryzip";
-export const CAL_WIFI = "https://cal.com/vireel/cherryz";
+/**
+ * GoHighLevel booking calendars (white label). TEST links from the CRM team
+ * (11 Dec. 2026): the domain and some identifiers will change, so each one is
+ * written here only. Shown in a Cherryz page (/rendez-vous/<slug>); the direct
+ * link is kept for e-mails. Never show the "apporteur" calendars on the site.
+ */
+export const GHL_BOOKING_HOST = "https://api.rvamply.com";
+export const CALENDRIER_DIAGNOSTIC = "diagnostic-connectivite";
+export const CALENDRIER_WIFI = "wifi-etude-projet";
+
+export const CALENDRIERS = {
+  "internet-b2b": {
+    id: CALENDRIER_DIAGNOSTIC,
+    titre: "Diagnostic Connectivité",
+    offre: "Internet B2B · IP dédiée",
+    duree: "30 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz fait le point sur votre connexion actuelle et vos besoins en débit et en IP dédiée.",
+  },
+  "wifi-zone": {
+    id: CALENDRIER_WIFI,
+    titre: "Étude de projet WiFi Zone",
+    offre: "WiFi Zone",
+    duree: "30 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz étudie votre projet et vous aide à trouver la formule adaptée.",
+  },
+} as const;
+
+export type CalendrierSlug = keyof typeof CALENDRIERS;
+
+/** Direct link of a GHL calendar (e-mails, WhatsApp). */
+export const lienCalendrier = (id: string) => `${GHL_BOOKING_HOST}/widget/bookings/${id}`;
+/** GHL's script that sizes the booking frame; once per page. */
+export const GHL_EMBED_SCRIPT = `${GHL_BOOKING_HOST}/js/form_embed.js`;
+
+/** The site's booking pages. */
+export const RDV = {
+  ip: "/rendez-vous/internet-b2b",
+  wifi: "/rendez-vous/wifi-zone",
+} as const;
 
 // Quote questionnaires: the primary call to action everywhere on the site.
-// Cal.com bookings stay available as the secondary "prefer a call" option.
+// Booking a call stays available as the secondary "prefer a call" option.
 export const QUOTE = {
   hub: "/demandes",
   ip: "/demandes/internet-b2b",

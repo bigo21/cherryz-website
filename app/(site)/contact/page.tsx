@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
 import { CalendarIcon, ClipboardIcon, GlobeIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/site/icons";
-import { CAL_IP, CAL_WIFI, CONTACT, QUOTE } from "@/lib/site/site";
+import { CONTACT, RDV, QUOTE } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: "Contact | Cherryz",
@@ -108,14 +108,12 @@ export default function Contact() {
                 Prenez rendez-vous en ligne, directement.
               </p>
               {[
-                { label: "Internet B2B", href: CAL_IP },
-                { label: "WiFi Zone", href: CAL_WIFI },
+                { label: "Internet B2B", href: RDV.ip },
+                { label: "WiFi Zone", href: RDV.wifi },
               ].map((rdv, i) => (
-                <a
+                <Link
                   key={rdv.label}
                   href={rdv.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className={`flex items-center justify-between gap-3 rounded-xl border border-navy/[0.08] bg-surface px-[18px] py-4 transition-colors hover:border-cherry-alt hover:bg-white ${i === 0 ? "mb-3" : ""}`}
                 >
                   <span className="flex items-center gap-[11px]">
@@ -123,7 +121,7 @@ export default function Contact() {
                     <span className="font-condensed text-[17px] font-bold text-navy">{rdv.label}</span>
                   </span>
                   <span className="font-condensed text-[18px] font-bold text-cherry-alt">→</span>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
