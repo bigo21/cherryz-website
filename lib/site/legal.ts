@@ -18,7 +18,7 @@ export const LEGAL = {
   /** How long a client's data is kept once the relationship ends, as for Umdeny. */
   clientRetention: "5 ans",
   /** Name and role of the person responsible for what the site publishes. */
-  publicationDirector: TODO,
+  publicationDirector: "Yvan Tadie, CEO d'Umdeny SARL",
   updatedAt: "12 décembre 2026",
 } as const;
 
