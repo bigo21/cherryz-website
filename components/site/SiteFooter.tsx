@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CAL_IP, CAL_WIFI, CONTACT, NAV_LINKS, QUOTE } from "@/lib/site/site";
 import FooterPhone from "./FooterPhone";
-import { PRIVACY_HREF } from "@/lib/site/legal";
+import { LEGAL_NOTICE_HREF, PRIVACY_HREF } from "@/lib/site/legal";
 import {
   CalendarIcon,
   ClipboardIcon,
@@ -99,7 +99,7 @@ export default function SiteFooter() {
 
         <div className="flex flex-wrap items-center justify-between gap-4 pt-6">
           <div className="flex flex-wrap gap-5">
-            <Link href="/" className="font-sans text-[14px] text-white/55 hover:text-white">
+            <Link href={LEGAL_NOTICE_HREF} className="font-sans text-[14px] text-white/55 hover:text-white">
               Mentions légales
             </Link>
             <Link href={PRIVACY_HREF} className="font-sans text-[14px] text-white/55 hover:text-white">

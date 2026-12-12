@@ -17,8 +17,13 @@ export const LEGAL = {
   cherryzRelation: "un projet",
   /** How long a client's data is kept once the relationship ends, as for Umdeny. */
   clientRetention: "5 ans",
+  /** Name and role of the person responsible for what the site publishes. */
+  publicationDirector: TODO,
   updatedAt: "12 décembre 2026",
 } as const;
 
 /** URL of the privacy policy, linked from the footer and the forms. */
 export const PRIVACY_HREF = "/politique-de-confidentialite";
+
+/** URL of the legal notice, linked from the footers. */
+export const LEGAL_NOTICE_HREF = "/mentions-legales";

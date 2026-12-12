@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PRIVACY_HREF } from "@/lib/site/legal";
+import { LEGAL_NOTICE_HREF, PRIVACY_HREF } from "@/lib/site/legal";
 
 // Standalone "mini-site" chrome for the quote request flow (/demandes).
 // Independent from the marketing nav/footer so it works even during maintenance.
@@ -32,6 +32,8 @@ export default function DemandesLayout({
         </span>
         <div className="mt-2 font-sans text-[13px] text-white/60">
           © 2026 Cherryz. Tous droits réservés.
+          <span aria-hidden> · </span>
+          <Link href={LEGAL_NOTICE_HREF} className="hover:text-white">Mentions légales</Link>
           <span aria-hidden> · </span>
           <Link href={PRIVACY_HREF} className="hover:text-white">Confidentialité</Link>
         </div>
