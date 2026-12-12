@@ -14,6 +14,7 @@ import { submitQuoteRequest } from "@/app/actions/quote";
 import { checkEmailAddress } from "@/app/actions/email";
 import { EmailSuggestion, useAntiRobot } from "@/components/forms/FormGuards";
 import { campaignUtm } from "@/lib/forms/campaign";
+import { PRIVACY_HREF } from "@/lib/site/legal";
 import { CONNEXION_PERDUE, submitErrorMessage } from "@/lib/forms/submit-errors";
 import { LockIcon, WhatsAppIcon } from "@/components/site/icons";
 import { CONTACT } from "@/lib/site/site";
@@ -527,6 +528,15 @@ export default function QuoteWizard({ type }: { type: QuoteType }) {
                     <span className="text-cherry" aria-hidden> *</span>
                   </span>
                 </label>
+              )}
+              {q.type === "consent" && (
+                <p className="mb-0 mt-2 font-sans text-[13.5px] text-[#4b5563]">
+                  Détails dans notre{" "}
+                  <Link href={PRIVACY_HREF} target="_blank" className="font-semibold text-navy-alt underline underline-offset-4">
+                    politique de confidentialité
+                  </Link>
+                  .
+                </p>
               )}
 
               {err && <FieldError id={errId} message={err} />}

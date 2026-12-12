@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CAL_IP, CAL_WIFI, CONTACT, NAV_LINKS, QUOTE } from "@/lib/site/site";
 import FooterPhone from "./FooterPhone";
+import { PRIVACY_HREF } from "@/lib/site/legal";
 import {
   CalendarIcon,
   ClipboardIcon,
@@ -101,7 +102,7 @@ export default function SiteFooter() {
             <Link href="/" className="font-sans text-[14px] text-white/55 hover:text-white">
               Mentions légales
             </Link>
-            <Link href="/" className="font-sans text-[14px] text-white/55 hover:text-white">
+            <Link href={PRIVACY_HREF} className="font-sans text-[14px] text-white/55 hover:text-white">
               Politique de confidentialité
             </Link>
           </div>
