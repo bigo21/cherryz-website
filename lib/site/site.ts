@@ -1,12 +1,12 @@
 // Shared site constants (contact, booking calendars, navigation).
 
 /**
- * GoHighLevel booking calendars (white label). TEST links from the CRM team
- * (11 Dec. 2026): the domain and some identifiers will change, so each one is
- * written here only. Shown in a Cherryz page (/rendez-vous/<slug>); the direct
- * link is kept for e-mails. Never show the "apporteur" calendars on the site.
+ * GoHighLevel booking calendars (white label), on the final domain
+ * rendez-vous.umdeny.com (14 Dec. 2026). Each identifier is written here only.
+ * Shown in a Cherryz page (/rendez-vous/<slug>); the direct link is kept for
+ * e-mails. Never show the "apporteur" calendars on the site.
  */
-export const GHL_BOOKING_HOST = "https://api.rvamply.com";
+export const GHL_BOOKING_HOST = "https://rendez-vous.umdeny.com";
 export const CALENDRIER_DIAGNOSTIC = "diagnostic-connectivite";
 
 export type Calendrier = {
