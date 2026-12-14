@@ -9,89 +9,142 @@
 export const GHL_BOOKING_HOST = "https://api.rvamply.com";
 export const CALENDRIER_DIAGNOSTIC = "diagnostic-connectivite";
 
-type Calendrier = {
-  /** GHL calendar id; null while the CRM team has not said which one to show. */
-  id: string | null;
+export type Calendrier = {
+  /** GHL calendar id, also the slug of its page (/rendez-vous/<id>). */
+  id: string;
   titre: string;
   offre: string;
-  /** Unknown while id is null. */
-  duree?: string;
+  duree: string;
   intro: string;
-  /** One line on the WiFi Zone choice page: who this calendar is for. */
-  pourQui?: string;
+  /** One line on the choice page: who this calendar is for. */
+  pourQui: string;
 };
 
-// The WiFi Zone calendars, in the order of the choice page. Titles and
-// durations are the CRM team's; the "pourQui" lines are ours.
-const WIFI = {
-  "wifi-etude-projet": {
+const cal = (c: Calendrier) => c;
+
+// Every GHL calendar the site may show. Titles and durations are the CRM
+// team's; "intro" and "pourQui" are ours.
+const C = {
+  diagnostic: cal({
+    id: CALENDRIER_DIAGNOSTIC,
+    titre: "Diagnostic Connectivité",
+    offre: "Internet B2B · IP dédiée",
+    duree: "30 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz fait le point sur votre connexion actuelle et vos besoins en débit et en IP dédiée.",
+    pourQui: "Vous voulez une connexion professionnelle ou une IP dédiée.",
+  }),
+  wifiEtude: cal({
     id: "wifi-etude-projet",
     titre: "Étude de projet Wi-Fi Zone : trouvez la formule adaptée",
     offre: "WiFi Zone",
     duree: "30 min",
     intro: "Choisissez un créneau : un conseiller Cherryz étudie votre projet et vous aide à trouver la formule adaptée.",
     pourQui: "Vous ne savez pas encore quelle formule choisir : on fait le point ensemble.",
-  },
-  "wifi-franchise": {
+  }),
+  wifiFranchise: cal({
     id: "wifi-franchise",
     titre: "Lancer votre Wi-Fi Zone clé en main",
     offre: "WiFi Zone",
     duree: "30 min",
     intro: "Choisissez un créneau : un conseiller Cherryz vous présente l'installation et l'exploitation d'une Wi-Fi Zone clé en main.",
     pourQui: "Vous voulez exploiter votre propre Wi-Fi Zone, installée et prête à vendre.",
-  },
-  "wifi-porteur": {
+  }),
+  wifiPorteur: cal({
     id: "wifi-porteur",
     titre: "Porter un projet Wi-Fi Zone financé avec des investisseurs copropriétaires ou prêteurs",
     offre: "WiFi Zone",
     duree: "30 min",
     intro: "Choisissez un créneau : un conseiller Cherryz vous explique comment financer votre Wi-Fi Zone avec des investisseurs copropriétaires ou prêteurs.",
     pourQui: "Vous avez un site et un projet, et cherchez des investisseurs pour le financer.",
-  },
-  "wifi-investir": {
+  }),
+  wifiInvestir: cal({
     id: "wifi-investir",
     titre: "Investir dans une Wi-Fi Zone",
     offre: "WiFi Zone",
     duree: "30 min",
     intro: "Choisissez un créneau : un conseiller Cherryz vous présente les façons d'investir dans une Wi-Fi Zone.",
     pourQui: "Vous voulez placer votre argent dans une Wi-Fi Zone.",
-  },
-  "wifi-plateforme": {
+  }),
+  wifiPlateforme: cal({
     id: "wifi-plateforme",
     titre: "Automatiser la vente de tickets de votre réseau Wi-Fi",
     offre: "WiFi Zone",
     duree: "30 min",
     intro: "Choisissez un créneau : un conseiller Cherryz vous montre comment automatiser la vente de tickets de votre réseau Wi-Fi.",
     pourQui: "Vous avez déjà un réseau Wi-Fi et voulez automatiser la vente de tickets.",
-  },
-} as const satisfies Record<string, Calendrier>;
-
-/** Every booking page, by slug (/rendez-vous/<slug>). */
-export const CALENDRIERS = {
-  "internet-b2b": {
-    id: CALENDRIER_DIAGNOSTIC,
-    titre: "Diagnostic Connectivité",
-    offre: "Internet B2B · IP dédiée",
-    duree: "30 min",
-    intro: "Choisissez un créneau : un conseiller Cherryz fait le point sur votre connexion actuelle et vos besoins en débit et en IP dédiée.",
-  },
-  ...WIFI,
-  // Either "bizlink-etude-faisabilite" (90 min) or
-  // "bizlink-rendez-vous-commercial" (45 min): the CRM team will say which.
-  bizlink: {
-    id: null,
-    titre: "Rendez-vous BizLink",
+  }),
+  bizlinkEtude: cal({
+    id: "bizlink-etude-faisabilite",
+    titre: "BizLink – Étude de faisabilité",
     offre: "BizLink",
-    intro: "Choisissez un créneau : un conseiller Cherryz vous présente l'offre BizLink et organise votre étude de faisabilité.",
+    duree: "90 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz vérifie avec vous que votre site peut recevoir BizLink.",
+    pourQui: "Vous voulez savoir si votre site peut recevoir BizLink.",
+  }),
+  bizlinkCommercial: cal({
+    id: "bizlink-rendez-vous-commercial",
+    titre: "BizLink – Rendez-vous commercial",
+    offre: "BizLink",
+    duree: "45 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz vous présente l'offre BizLink, ses forfaits et ses conditions.",
+    pourQui: "Vous voulez connaître l'offre BizLink, ses forfaits et ses conditions.",
+  }),
+};
+
+export type Groupe = {
+  offre: string;
+  /** The calendars offered, one per line: delete a line to stop offering one. */
+  calendriers: Calendrier[];
+  /** Highlight the first calendar as the default for visitors who hesitate. */
+  conseil?: boolean;
+};
+
+/** Booking pages of an offer (/rendez-vous/<slug>): a choice between its
+ *  calendars, or the calendar itself when only one is left. */
+export const GROUPES: Record<string, Groupe> = {
+  "internet-b2b": {
+    offre: "Internet B2B · IP dédiée",
+    calendriers: [C.diagnostic],
   },
-} satisfies Record<string, Calendrier>;
+  "wifi-zone": {
+    offre: "WiFi Zone",
+    conseil: true,
+    calendriers: [
+      C.wifiEtude,
+      C.wifiFranchise,
+      C.wifiPorteur,
+      C.wifiInvestir,
+      C.wifiPlateforme,
+    ],
+  },
+  // The CRM team will say whether to keep one or both.
+  bizlink: {
+    offre: "BizLink",
+    calendriers: [
+      C.bizlinkEtude,
+      C.bizlinkCommercial,
+    ],
+  },
+};
 
-export type CalendrierSlug = keyof typeof CALENDRIERS;
-export const lireCalendrier = (slug: string): Calendrier | null =>
-  Object.hasOwn(CALENDRIERS, slug) ? CALENDRIERS[slug as CalendrierSlug] : null;
+/** What /rendez-vous/<slug> shows: an offer's page or one of its calendars. */
+export function lireRendezVous(slug: string):
+  | { groupe: Groupe; slug: string; cal?: undefined }
+  | { cal: Calendrier; groupe: Groupe; slug: string }
+  | null {
+  if (Object.hasOwn(GROUPES, slug)) return { groupe: GROUPES[slug], slug };
+  for (const [g, groupe] of Object.entries(GROUPES)) {
+    const c = groupe.calendriers.find((x) => x.id === slug);
+    if (c) return { cal: c, groupe, slug: g };
+  }
+  return null;
+}
 
-/** The WiFi Zone calendars, for the choice page. */
-export const CALENDRIERS_WIFI = Object.entries(WIFI).map(([slug, c]) => ({ slug, ...c }));
+/** Every /rendez-vous/<slug>: the offers, then their calendars when they have several. */
+export const SLUGS_RENDEZ_VOUS = Object.entries(GROUPES).flatMap(([slug, g]) => [
+  slug,
+  ...(g.calendriers.length > 1 ? g.calendriers.map((c) => c.id) : []),
+]);
 
 /** Direct link of a GHL calendar (e-mails, WhatsApp). */
 export const lienCalendrier = (id: string) => `${GHL_BOOKING_HOST}/widget/bookings/${id}`;
