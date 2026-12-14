@@ -8,7 +8,8 @@ import BizlinkForm from "@/components/bizlink/BizlinkForm";
 import { CAMEROON, MAP_VIEWBOX, RELAYS } from "@/components/bizlink/cameroon";
 import { CheckLineIcon, ClipboardIcon, PhoneIcon, WifiIcon } from "@/components/site/icons";
 import Link from "next/link";
-import { BIZLINK, QUOTE, RDV } from "@/lib/site/site";
+import CalendarChoices from "@/components/rendez-vous/CalendarChoices";
+import { BIZLINK, GROUPES, QUOTE } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: "BizLink : l'Internet professionnel par onde radio | Cherryz",
@@ -399,12 +400,13 @@ export default function Bizlink() {
                   </li>
                 ))}
               </ol>
-              <p className="mt-6 rounded-2xl border-[1.5px] border-dashed border-navy/20 px-[22px] py-[18px] font-sans text-[16px] leading-[1.55] text-navy/80">
-                <strong className="text-navy">Vous préférez choisir votre créneau ?</strong>{" "}
-                <Link href={RDV.bizlink} className="font-semibold text-cherry-alt underline underline-offset-4">
-                  Réservez un rendez-vous en ligne →
-                </Link>
-              </p>
+              <div id="rendez-vous" className="mt-8 scroll-mt-24">
+                <h3 className="m-0 font-condensed text-[22px] font-bold text-navy">Vous préférez choisir votre créneau ?</h3>
+                <p className="mb-4 mt-1 font-sans text-[15.5px] text-navy/[0.62]">
+                  Réservez un rendez-vous en ligne : le calendrier s&apos;ouvre dans un nouvel onglet.
+                </p>
+                <CalendarChoices groupe={GROUPES.bizlink} etroit />
+              </div>
             </div>
           </div>
         </div>

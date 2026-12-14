@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "@/components/contact/ContactForm";
 import { CalendarIcon, ClipboardIcon, GlobeIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/site/icons";
-import { CONTACT, RDV, QUOTE } from "@/lib/site/site";
+import CalendarLink from "@/components/rendez-vous/CalendarLink";
+import { CALENDRIER_DIAGNOSTIC, CONTACT, RDV, QUOTE } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: "Contact | Cherryz",
@@ -107,26 +108,36 @@ export default function Contact() {
               <p className="mb-[18px] font-sans text-[14.5px] text-navy/60">
                 Prenez rendez-vous en ligne, directement.
               </p>
-              {[
-                { label: "Internet B2B", href: RDV.ip },
-                { label: "WiFi Zone", href: RDV.wifi },
-              ].map((rdv, i) => (
-                <Link
-                  key={rdv.label}
-                  href={rdv.href}
-                  className={`flex items-center justify-between gap-3 rounded-xl border border-navy/[0.08] bg-surface px-[18px] py-4 transition-colors hover:border-cherry-alt hover:bg-white ${i === 0 ? "mb-3" : ""}`}
-                >
-                  <span className="flex items-center gap-[11px]">
-                    <CalendarIcon className="text-[20px] text-navy" />
-                    <span className="font-condensed text-[17px] font-bold text-navy">{rdv.label}</span>
-                  </span>
-                  <span className="font-condensed text-[18px] font-bold text-cherry-alt">→</span>
-                </Link>
-              ))}
+              {/* Internet B2B: its calendar in a new tab. WiFi Zone and BizLink: the
+                  section of their page that lists their calendars. */}
+              <CalendarLink id={CALENDRIER_DIAGNOSTIC} className={`mb-3 ${rdvCls}`}>
+                <RdvLigne label="Internet B2B" fleche="↗" />
+              </CalendarLink>
+              <Link href={RDV.wifi} className={`mb-3 ${rdvCls}`}>
+                <RdvLigne label="WiFi Zone" fleche="→" />
+              </Link>
+              <Link href={RDV.bizlink} className={rdvCls}>
+                <RdvLigne label="BizLink" fleche="→" />
+              </Link>
             </div>
           </div>
         </div>
       </section>
+    </>
+  );
+}
+
+const rdvCls =
+  "flex items-center justify-between gap-3 rounded-xl border border-navy/[0.08] bg-surface px-[18px] py-4 transition-colors hover:border-cherry-alt hover:bg-white";
+
+function RdvLigne({ label, fleche }: { label: string; fleche: string }) {
+  return (
+    <>
+      <span className="flex items-center gap-[11px]">
+        <CalendarIcon className="text-[20px] text-navy" />
+        <span className="font-condensed text-[17px] font-bold text-navy">{label}</span>
+      </span>
+      <span aria-hidden="true" className="font-condensed text-[18px] font-bold text-cherry-alt">{fleche}</span>
     </>
   );
 }

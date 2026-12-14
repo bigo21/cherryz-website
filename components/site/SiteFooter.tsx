@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CONTACT, NAV_LINKS, QUOTE, RDV } from "@/lib/site/site";
+import { CALENDRIER_DIAGNOSTIC, CONTACT, NAV_LINKS, QUOTE, RDV } from "@/lib/site/site";
+import CalendarLink from "@/components/rendez-vous/CalendarLink";
 import FooterPhone from "./FooterPhone";
 import { LEGAL_NOTICE_HREF, PRIVACY_HREF } from "@/lib/site/legal";
 import {
@@ -61,13 +62,17 @@ export default function SiteFooter() {
                 <ClipboardIcon className="mr-1 inline-block align-[-0.14em]" /> Devis
                 WiFi Zone
               </Link>
-              <Link href={RDV.ip} className={linkCls}>
+              <CalendarLink id={CALENDRIER_DIAGNOSTIC} className={linkCls}>
                 <CalendarIcon className="mr-1 inline-block align-[-0.14em]" /> Appel
-                Internet B2B
-              </Link>
+                Internet B2B ↗
+              </CalendarLink>
               <Link href={RDV.wifi} className={linkCls}>
                 <CalendarIcon className="mr-1 inline-block align-[-0.14em]" /> Appel
                 WiFi Zone
+              </Link>
+              <Link href={RDV.bizlink} className={linkCls}>
+                <CalendarIcon className="mr-1 inline-block align-[-0.14em]" /> Appel
+                BizLink
               </Link>
             </div>
           </div>

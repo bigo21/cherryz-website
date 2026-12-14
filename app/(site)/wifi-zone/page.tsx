@@ -6,7 +6,8 @@ import SectionEyebrow from "@/components/site/SectionEyebrow";
 import FinalCta from "@/components/site/FinalCta";
 import Reveal from "@/components/site/Reveal";
 import Image from "next/image";
-import { RDV, QUOTE, QUOTE_LABEL } from "@/lib/site/site";
+import CalendarChoices from "@/components/rendez-vous/CalendarChoices";
+import { GROUPES, QUOTE, QUOTE_LABEL } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: "WiFi Zone monétisable clé en main | Cherryz",
@@ -294,6 +295,20 @@ export default function WifiZone() {
         </div>
       </section>
 
+      <section id="rendez-vous" className="scroll-mt-20 bg-surface py-[104px]">
+        <div className="mx-auto max-w-[960px] px-6 md:px-12">
+          <div className="mx-auto mb-12 max-w-[720px] text-center">
+            <SectionEyebrow label="PRENDRE RENDEZ-VOUS" centered />
+            <h2 className="m-0 font-condensed text-[46px] font-bold leading-[1.02] tracking-[-0.3px]">Quel est votre projet ?</h2>
+            <p className="mt-4 font-sans text-[17px] leading-[1.6] text-navy/70">
+              Choisissez le rendez-vous qui vous correspond : vous parlerez directement au bon conseiller. Le calendrier
+              s&apos;ouvre dans un nouvel onglet.
+            </p>
+          </div>
+          <CalendarChoices groupe={GROUPES.wifiZone} />
+        </div>
+      </section>
+
       <FinalCta
         title={
           <>
@@ -308,9 +323,9 @@ export default function WifiZone() {
             <Link href={QUOTE.wifi} className={btnPrimary}>
               Lancer mon projet WiFi Zone →
             </Link>
-            <Link href={RDV.wifi} className={btnGhost}>
-              Préférer un appel →
-            </Link>
+            <a href="#rendez-vous" className={btnGhost}>
+              Préférer un appel ↓
+            </a>
           </>
         }
       />

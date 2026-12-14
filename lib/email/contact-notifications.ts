@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { notStoredBanner, sendEmail } from "./send";
-import { CALENDRIER_DIAGNOSTIC, CONTACT, RDV, lienCalendrier } from "@/lib/site/site";
+import { CALENDRIER_DIAGNOSTIC, GROUPES, lienCalendrier } from "@/lib/site/site";
 
 export interface ContactPayload {
   full_name: string;
@@ -40,10 +40,10 @@ function teamHtml(p: ContactPayload, notStored?: string): string {
   </div>`;
 }
 
-/** Booking link matching the need chosen in the form (Internet by default).
- *  WiFi Zone has several calendars: the visitor picks one on our choice page. */
+/** Booking calendar matching the need chosen in the form (Internet by default).
+ *  WiFi Zone: its general calendar (project study), the one shown first on the site. */
 const calendrierPour = (besoin?: string | null) =>
-  besoin === "WiFi Zone" ? `${CONTACT.siteHref}${RDV.wifi}` : lienCalendrier(CALENDRIER_DIAGNOSTIC);
+  lienCalendrier(besoin === "WiFi Zone" ? GROUPES.wifiZone.calendriers[0].id : CALENDRIER_DIAGNOSTIC);
 
 function prospectHtml(firstName: string, besoin?: string | null): string {
   return `

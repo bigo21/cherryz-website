@@ -9,7 +9,8 @@ import SectionEyebrow from "@/components/site/SectionEyebrow";
 import FinalCta from "@/components/site/FinalCta";
 import Reveal from "@/components/site/Reveal";
 import { ClipboardIcon, GlobeIcon, PhoneIcon, PinIcon } from "@/components/site/icons";
-import { RDV, QUOTE, QUOTE_LABEL } from "@/lib/site/site";
+import CalendarLink from "@/components/rendez-vous/CalendarLink";
+import { CALENDRIER_DIAGNOSTIC, QUOTE, QUOTE_LABEL } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: "Internet B2B avec IP publique dédiée | Cherryz",
@@ -232,9 +233,9 @@ export default function InternetB2B() {
             <Link href={QUOTE.ip} className={btnPrimary}>
               {QUOTE_LABEL} →
             </Link>
-            <Link href={RDV.ip} className={btnGhost}>
-              Préférer un appel →
-            </Link>
+            <CalendarLink id={CALENDRIER_DIAGNOSTIC} className={btnGhost}>
+              Préférer un appel ↗
+            </CalendarLink>
           </>
         }
       />
