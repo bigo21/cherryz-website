@@ -17,30 +17,39 @@ function secondsLeft(now: Date): number {
   return Math.max(0, Math.floor((end - now.getTime()) / 1000));
 }
 
-/**
- * "L'offre se termine dans" countdown of the BizLink launch offer. The page is
- * static, so it stays hidden (space kept) until mounted rather than showing "--".
- * `tone`: "dark" over the navy hero, "cherry" over the cherry offer band.
- */
-export default function Countdown({ tone = "dark" }: { tone?: "dark" | "cherry" }) {
+/** Seconds left in the BizLink offer, ticking every second; null until mounted
+ *  (the pages are static: the server cannot know the visitor's time). */
+export function useOfferSecondsLeft(): number | null {
   const [left, setLeft] = useState<number | null>(null);
-
   useEffect(() => {
     const tick = () => setLeft(secondsLeft(new Date()));
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
+  return left;
+}
 
-  const units =
-    left === null
-      ? ["--", "--", "--", "--"]
-      : [
-          pad(Math.floor(left / 86400)),
-          pad(Math.floor((left % 86400) / 3600)),
-          pad(Math.floor((left % 3600) / 60)),
-          pad(left % 60),
-        ];
+/** Days, hours, minutes and seconds, two digits each ("--" before mount). */
+export function offerUnits(left: number | null): string[] {
+  return left === null
+    ? ["--", "--", "--", "--"]
+    : [
+        pad(Math.floor(left / 86400)),
+        pad(Math.floor((left % 86400) / 3600)),
+        pad(Math.floor((left % 3600) / 60)),
+        pad(left % 60),
+      ];
+}
+
+/**
+ * "L'offre se termine dans" countdown of the BizLink launch offer. The page is
+ * static, so it stays hidden (space kept) until mounted rather than showing "--".
+ * `tone`: "dark" over the navy hero, "cherry" over the cherry offer band.
+ */
+export default function Countdown({ tone = "dark" }: { tone?: "dark" | "cherry" }) {
+  const left = useOfferSecondsLeft();
+  const units = offerUnits(left);
   const labels = ["jours", "heures", "min", "sec"];
 
   return (
