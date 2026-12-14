@@ -9,6 +9,8 @@ import { EmailSuggestion, useAntiRobot } from "@/components/forms/FormGuards";
 import { CONNEXION_PERDUE, submitErrorMessage } from "@/lib/forms/submit-errors";
 import { CheckLineIcon, WhatsAppIcon } from "@/components/site/icons";
 import { BIZLINK } from "@/lib/site/site";
+import { PRIVACY_HREF } from "@/lib/site/legal";
+import Link from "next/link";
 
 const questions = schemaBizlink[0].questions;
 const CATEGORY = "q7";
@@ -243,7 +245,10 @@ export default function BizlinkForm() {
           {submitting ? "Envoi en cours…" : `${BIZLINK.cta} →`}
         </button>
         <p className="m-0 font-sans text-[13.5px] text-navy/60 sm:col-span-2">
-          Vos informations restent confidentielles et ne servent qu&apos;à vous contacter.
+          Vos informations restent confidentielles et ne servent qu&apos;à vous contacter.{" "}
+          <Link href={PRIVACY_HREF} target="_blank" className="underline underline-offset-4 hover:text-navy">
+            Politique de confidentialité
+          </Link>
         </p>
       </form>
     </div>

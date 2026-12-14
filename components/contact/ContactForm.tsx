@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { PRIVACY_HREF } from "@/lib/site/legal";
 import { submitContactMessage } from "@/app/actions/contact";
 import { EmailSuggestion, useAntiRobot } from "@/components/forms/FormGuards";
 import { campaignUtm } from "@/lib/forms/campaign";
@@ -177,6 +179,12 @@ export default function ContactForm() {
         >
           {submitting ? "Envoi en cours…" : "Envoyer mon message →"}
         </button>
+        <p className="mb-0 mt-3 font-sans text-[13.5px] text-navy/60">
+          Vos informations ne servent qu&apos;à vous répondre.{" "}
+          <Link href={PRIVACY_HREF} target="_blank" className="underline underline-offset-4 hover:text-navy">
+            Politique de confidentialité
+          </Link>
+        </p>
       </form>
     </div>
   );
