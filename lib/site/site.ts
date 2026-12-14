@@ -8,8 +8,65 @@
  */
 export const GHL_BOOKING_HOST = "https://api.rvamply.com";
 export const CALENDRIER_DIAGNOSTIC = "diagnostic-connectivite";
-export const CALENDRIER_WIFI = "wifi-etude-projet";
 
+type Calendrier = {
+  /** GHL calendar id; null while the CRM team has not said which one to show. */
+  id: string | null;
+  titre: string;
+  offre: string;
+  /** Unknown while id is null. */
+  duree?: string;
+  intro: string;
+  /** One line on the WiFi Zone choice page: who this calendar is for. */
+  pourQui?: string;
+};
+
+// The WiFi Zone calendars, in the order of the choice page. Titles and
+// durations are the CRM team's; the "pourQui" lines are ours.
+const WIFI = {
+  "wifi-etude-projet": {
+    id: "wifi-etude-projet",
+    titre: "Étude de projet Wi-Fi Zone : trouvez la formule adaptée",
+    offre: "WiFi Zone",
+    duree: "30 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz étudie votre projet et vous aide à trouver la formule adaptée.",
+    pourQui: "Vous ne savez pas encore quelle formule choisir : on fait le point ensemble.",
+  },
+  "wifi-franchise": {
+    id: "wifi-franchise",
+    titre: "Lancer votre Wi-Fi Zone clé en main",
+    offre: "WiFi Zone",
+    duree: "30 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz vous présente l'installation et l'exploitation d'une Wi-Fi Zone clé en main.",
+    pourQui: "Vous voulez exploiter votre propre Wi-Fi Zone, installée et prête à vendre.",
+  },
+  "wifi-porteur": {
+    id: "wifi-porteur",
+    titre: "Porter un projet Wi-Fi Zone financé avec des investisseurs copropriétaires ou prêteurs",
+    offre: "WiFi Zone",
+    duree: "30 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz vous explique comment financer votre Wi-Fi Zone avec des investisseurs copropriétaires ou prêteurs.",
+    pourQui: "Vous avez un site et un projet, et cherchez des investisseurs pour le financer.",
+  },
+  "wifi-investir": {
+    id: "wifi-investir",
+    titre: "Investir dans une Wi-Fi Zone",
+    offre: "WiFi Zone",
+    duree: "30 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz vous présente les façons d'investir dans une Wi-Fi Zone.",
+    pourQui: "Vous voulez placer votre argent dans une Wi-Fi Zone.",
+  },
+  "wifi-plateforme": {
+    id: "wifi-plateforme",
+    titre: "Automatiser la vente de tickets de votre réseau Wi-Fi",
+    offre: "WiFi Zone",
+    duree: "30 min",
+    intro: "Choisissez un créneau : un conseiller Cherryz vous montre comment automatiser la vente de tickets de votre réseau Wi-Fi.",
+    pourQui: "Vous avez déjà un réseau Wi-Fi et voulez automatiser la vente de tickets.",
+  },
+} as const satisfies Record<string, Calendrier>;
+
+/** Every booking page, by slug (/rendez-vous/<slug>). */
 export const CALENDRIERS = {
   "internet-b2b": {
     id: CALENDRIER_DIAGNOSTIC,
@@ -18,16 +75,23 @@ export const CALENDRIERS = {
     duree: "30 min",
     intro: "Choisissez un créneau : un conseiller Cherryz fait le point sur votre connexion actuelle et vos besoins en débit et en IP dédiée.",
   },
-  "wifi-zone": {
-    id: CALENDRIER_WIFI,
-    titre: "Étude de projet WiFi Zone",
-    offre: "WiFi Zone",
-    duree: "30 min",
-    intro: "Choisissez un créneau : un conseiller Cherryz étudie votre projet et vous aide à trouver la formule adaptée.",
+  ...WIFI,
+  // Either "bizlink-etude-faisabilite" (90 min) or
+  // "bizlink-rendez-vous-commercial" (45 min): the CRM team will say which.
+  bizlink: {
+    id: null,
+    titre: "Rendez-vous BizLink",
+    offre: "BizLink",
+    intro: "Choisissez un créneau : un conseiller Cherryz vous présente l'offre BizLink et organise votre étude de faisabilité.",
   },
-} as const;
+} satisfies Record<string, Calendrier>;
 
 export type CalendrierSlug = keyof typeof CALENDRIERS;
+export const lireCalendrier = (slug: string): Calendrier | null =>
+  Object.hasOwn(CALENDRIERS, slug) ? CALENDRIERS[slug as CalendrierSlug] : null;
+
+/** The WiFi Zone calendars, for the choice page. */
+export const CALENDRIERS_WIFI = Object.entries(WIFI).map(([slug, c]) => ({ slug, ...c }));
 
 /** Direct link of a GHL calendar (e-mails, WhatsApp). */
 export const lienCalendrier = (id: string) => `${GHL_BOOKING_HOST}/widget/bookings/${id}`;
@@ -37,7 +101,9 @@ export const GHL_EMBED_SCRIPT = `${GHL_BOOKING_HOST}/js/form_embed.js`;
 /** The site's booking pages. */
 export const RDV = {
   ip: "/rendez-vous/internet-b2b",
+  /** Choice page between the WiFi Zone calendars. */
   wifi: "/rendez-vous/wifi-zone",
+  bizlink: "/rendez-vous/bizlink",
 } as const;
 
 // Quote questionnaires: the primary call to action everywhere on the site.

@@ -8,7 +8,7 @@ import BizlinkForm from "@/components/bizlink/BizlinkForm";
 import { CAMEROON, MAP_VIEWBOX, RELAYS } from "@/components/bizlink/cameroon";
 import { CheckLineIcon, ClipboardIcon, PhoneIcon, WifiIcon } from "@/components/site/icons";
 import Link from "next/link";
-import { BIZLINK, QUOTE } from "@/lib/site/site";
+import { BIZLINK, QUOTE, RDV } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: "BizLink : l'Internet professionnel par onde radio | Cherryz",
@@ -385,19 +385,27 @@ export default function Bizlink() {
           </div>
           <div className="mt-12 grid grid-cols-1 items-start gap-[56px] lg:grid-cols-[1.2fr_1fr]">
             <BizlinkForm />
-            <ol className="m-0 list-none p-0">
-              {steps.map((s, i) => (
-                <li key={s.t} className={`grid grid-cols-[48px_1fr] gap-4 py-[22px] ${i ? "border-t border-navy/[0.1]" : "pt-0"}`}>
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cherry-alt/[0.08] text-[22px] text-cherry-alt">
-                    <s.Icon />
-                  </span>
-                  <div>
-                    <b className="block font-condensed text-[20px] font-bold">{s.t}</b>
-                    <span className="font-sans text-[15.5px] text-navy/[0.62]">{s.d}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <div>
+              <ol className="m-0 list-none p-0">
+                {steps.map((s, i) => (
+                  <li key={s.t} className={`grid grid-cols-[48px_1fr] gap-4 py-[22px] ${i ? "border-t border-navy/[0.1]" : "pt-0"}`}>
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cherry-alt/[0.08] text-[22px] text-cherry-alt">
+                      <s.Icon />
+                    </span>
+                    <div>
+                      <b className="block font-condensed text-[20px] font-bold">{s.t}</b>
+                      <span className="font-sans text-[15.5px] text-navy/[0.62]">{s.d}</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 rounded-2xl border-[1.5px] border-dashed border-navy/20 px-[22px] py-[18px] font-sans text-[16px] leading-[1.55] text-navy/80">
+                <strong className="text-navy">Vous préférez choisir votre créneau ?</strong>{" "}
+                <Link href={RDV.bizlink} className="font-semibold text-cherry-alt underline underline-offset-4">
+                  Réservez un rendez-vous en ligne →
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </section>
