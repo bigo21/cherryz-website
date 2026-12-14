@@ -30,7 +30,7 @@ const C = {
     titre: "Étude de projet Wi-Fi Zone : trouvez la formule adaptée",
     offre: "WiFi Zone",
     duree: "30 min",
-    pourQui: "Vous ne savez pas encore quelle formule choisir : on fait le point ensemble.",
+    pourQui: "Nouveau projet, extension ou amélioration de votre réseau : on étudie votre besoin et la formule adaptée.",
   }),
   wifiFranchise: cal({
     id: "wifi-franchise",
@@ -58,7 +58,7 @@ const C = {
     titre: "Automatiser la vente de tickets de votre réseau Wi-Fi",
     offre: "WiFi Zone",
     duree: "30 min",
-    pourQui: "Vous avez déjà un réseau Wi-Fi et voulez automatiser la vente de tickets.",
+    pourQui: "Vous avez déjà un réseau Wi-Fi installé : démonstration de la plateforme et compatibilité de votre routeur, sans changer votre installation. Pour l'étendre ou le modifier, choisissez l'étude de projet.",
   }),
   bizlinkEtude: cal({
     id: "bizlink-etude-faisabilite",
