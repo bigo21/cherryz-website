@@ -19,7 +19,7 @@ export const LEGAL = {
   clientRetention: "5 ans",
   /** Name and role of the person responsible for what the site publishes. */
   publicationDirector: "Yvan Tadie, CEO d'Umdeny SARL",
-  updatedAt: "12 décembre 2026",
+  updatedAt: "15 décembre 2026",
 } as const;
 
 /** URL of the privacy policy, linked from the footer and the forms. */

@@ -80,8 +80,8 @@ export default function MentionsLegales() {
 
       <Section title="Liens vers d'autres services">
         <p className="m-0">
-          Le site renvoie vers des services tiers : prise de rendez-vous en ligne,
-          messagerie instantanée, réseaux sociaux. Ces services ont leurs propres
+          Le site renvoie vers des services tiers : messagerie instantanée,
+          réseaux sociaux. Ces services ont leurs propres
           conditions et leur propre politique de confidentialité ; Cherryz n&apos;est pas
           responsable de leur contenu ni de leur fonctionnement.
         </p>

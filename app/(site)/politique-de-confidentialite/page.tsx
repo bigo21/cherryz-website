@@ -44,8 +44,7 @@ export default function PolitiqueDeConfidentialite() {
           Elle s&apos;applique à toutes les pages du site cherryz.tech et à ses
           formulaires : questionnaires de devis Internet B2B et WiFi Zone, demande
           d&apos;étude BizLink, formulaire de contact. Elle couvre aussi les e-mails et
-          les échanges qui suivent votre demande, ainsi que la prise de rendez-vous en
-          ligne proposée sur le site.
+          les échanges qui suivent votre demande.
         </p>
       </Section>
 
@@ -142,9 +141,8 @@ export default function PolitiqueDeConfidentialite() {
           <li>l&apos;éditeur de notre outil de gestion de la relation client.</li>
         </ul>
         <p className="m-0">
-          Si vous réservez un créneau avec notre outil de prise de rendez-vous en ligne ou
-          nous écrivez sur une messagerie instantanée, ces services traitent aussi vos
-          données, selon leur propre politique.
+          Si vous nous écrivez sur une messagerie instantanée, ce service traite aussi vos
+          données, selon sa propre politique.
         </p>
         <p className="m-0">
           <strong>Cherryz ne vend, ne loue et ne cède jamais vos données</strong> à des
@@ -205,10 +203,6 @@ export default function PolitiqueDeConfidentialite() {
           Ces informations restent dans l&apos;onglet et disparaissent quand vous le
           fermez. Seuls l&apos;espace réservé à l&apos;équipe et l&apos;accès de
           prévisualisation du site utilisent des cookies, strictement nécessaires.
-        </p>
-        <p className="m-0">
-          Le calendrier de prise de rendez-vous est fourni par un service tiers, qui peut
-          utiliser ses propres cookies, selon sa propre politique.
         </p>
       </Section>
 
