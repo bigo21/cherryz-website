@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { notStoredBanner, sendEmail } from "./send";
-import { CALENDRIER_DIAGNOSTIC, GROUPES, lienCalendrier } from "@/lib/site/site";
+import { CONTACT } from "@/lib/site/site";
 
 export interface ContactPayload {
   full_name: string;
@@ -40,19 +40,14 @@ function teamHtml(p: ContactPayload, notStored?: string): string {
   </div>`;
 }
 
-/** Booking calendar matching the need chosen in the form (Internet by default).
- *  WiFi Zone: its general calendar (project study), the one shown first on the site. */
-const calendrierPour = (besoin?: string | null) =>
-  lienCalendrier(besoin === "WiFi Zone" ? GROUPES.wifiZone.calendriers[0].id : CALENDRIER_DIAGNOSTIC);
-
-function prospectHtml(firstName: string, besoin?: string | null): string {
+function prospectHtml(firstName: string): string {
   return `
   <div style="font-family:Arial,Helvetica,sans-serif;background:#f6f5f3;padding:24px">
     <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden">
       <div style="background:${NAVY};padding:24px"><h1 style="margin:0;color:#fff;font-size:22px">Merci ${esc(firstName) || ""} !</h1></div>
       <div style="padding:24px;color:${NAVY};font-size:15px;line-height:1.6">
         <p style="margin:0 0 16px">Nous avons bien reçu votre message. Notre équipe vous recontacte <strong>sous 24h</strong>.</p>
-        <p style="margin:0 0 16px">Pour aller plus vite, vous pouvez aussi <a href="${calendrierPour(besoin)}" style="color:${CHERRY}">réserver un créneau en ligne</a>.</p>
+        <p style="margin:0 0 16px">Pour aller plus vite, vous pouvez aussi <a href="${CONTACT.whatsapp}" style="color:${CHERRY}">nous écrire sur WhatsApp</a>.</p>
         <p style="margin:20px 0 0;font-weight:700;color:${CHERRY}">Cherryz — Vous connecte !</p>
       </div>
     </div>
@@ -85,7 +80,7 @@ export async function sendContactEmails(p: ContactPayload, notStored?: string): 
       from: FROM,
       to: p.email,
       subject: "Nous avons bien reçu votre message | Cherryz",
-      html: prospectHtml(firstName, p.besoin),
+      html: prospectHtml(firstName),
     });
   }
   return received;

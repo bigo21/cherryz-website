@@ -8,8 +8,7 @@ import BizlinkForm from "@/components/bizlink/BizlinkForm";
 import { CAMEROON, MAP_VIEWBOX, RELAYS } from "@/components/bizlink/cameroon";
 import { CheckLineIcon, ClipboardIcon, PhoneIcon, WifiIcon } from "@/components/site/icons";
 import Link from "next/link";
-import CalendarChoices from "@/components/rendez-vous/CalendarChoices";
-import { BIZLINK, GROUPES, QUOTE } from "@/lib/site/site";
+import { BIZLINK, QUOTE } from "@/lib/site/site";
 
 export const metadata: Metadata = {
   title: "BizLink : l'Internet professionnel par onde radio | Cherryz",
@@ -386,28 +385,19 @@ export default function Bizlink() {
           </div>
           <div className="mt-12 grid grid-cols-1 items-start gap-[56px] lg:grid-cols-[1.2fr_1fr]">
             <BizlinkForm />
-            <div>
-              <ol className="m-0 list-none p-0">
-                {steps.map((s, i) => (
-                  <li key={s.t} className={`grid grid-cols-[48px_1fr] gap-4 py-[22px] ${i ? "border-t border-navy/[0.1]" : "pt-0"}`}>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cherry-alt/[0.08] text-[22px] text-cherry-alt">
-                      <s.Icon />
-                    </span>
-                    <div>
-                      <b className="block font-condensed text-[20px] font-bold">{s.t}</b>
-                      <span className="font-sans text-[15.5px] text-navy/[0.62]">{s.d}</span>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <div id="rendez-vous" className="mt-8 scroll-mt-24">
-                <h3 className="m-0 font-condensed text-[22px] font-bold text-navy">Vous préférez choisir votre créneau ?</h3>
-                <p className="mb-4 mt-1 font-sans text-[15.5px] text-navy/[0.62]">
-                  Réservez un rendez-vous en ligne : le calendrier s&apos;ouvre dans un nouvel onglet.
-                </p>
-                <CalendarChoices groupe={GROUPES.bizlink} etroit />
-              </div>
-            </div>
+            <ol className="m-0 list-none p-0">
+              {steps.map((s, i) => (
+                <li key={s.t} className={`grid grid-cols-[48px_1fr] gap-4 py-[22px] ${i ? "border-t border-navy/[0.1]" : "pt-0"}`}>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cherry-alt/[0.08] text-[22px] text-cherry-alt">
+                    <s.Icon />
+                  </span>
+                  <div>
+                    <b className="block font-condensed text-[20px] font-bold">{s.t}</b>
+                    <span className="font-sans text-[15.5px] text-navy/[0.62]">{s.d}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>

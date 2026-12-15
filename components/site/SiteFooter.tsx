@@ -1,11 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CALENDRIER_DIAGNOSTIC, CONTACT, NAV_LINKS, QUOTE, RDV } from "@/lib/site/site";
-import CalendarLink from "@/components/rendez-vous/CalendarLink";
+import { BIZLINK, CONTACT, NAV_LINKS, QUOTE } from "@/lib/site/site";
 import FooterPhone from "./FooterPhone";
 import { LEGAL_NOTICE_HREF, PRIVACY_HREF } from "@/lib/site/legal";
 import {
-  CalendarIcon,
   ClipboardIcon,
   FacebookIcon,
   GlobeIcon,
@@ -52,7 +50,7 @@ export default function SiteFooter() {
           </div>
 
           <div>
-            <div className={colTitle}>Devis &amp; rendez-vous</div>
+            <div className={colTitle}>Devis</div>
             <div className="flex flex-col gap-[11px]">
               <Link href={QUOTE.ip} className={linkCls}>
                 <ClipboardIcon className="mr-1 inline-block align-[-0.14em]" /> Devis
@@ -62,16 +60,8 @@ export default function SiteFooter() {
                 <ClipboardIcon className="mr-1 inline-block align-[-0.14em]" /> Devis
                 WiFi Zone
               </Link>
-              <CalendarLink id={CALENDRIER_DIAGNOSTIC} className={linkCls}>
-                <CalendarIcon className="mr-1 inline-block align-[-0.14em]" /> Appel
-                Internet B2B ↗
-              </CalendarLink>
-              <Link href={RDV.wifi} className={linkCls}>
-                <CalendarIcon className="mr-1 inline-block align-[-0.14em]" /> Appel
-                WiFi Zone
-              </Link>
-              <Link href={RDV.bizlink} className={linkCls}>
-                <CalendarIcon className="mr-1 inline-block align-[-0.14em]" /> Appel
+              <Link href={BIZLINK.formHref} className={linkCls}>
+                <ClipboardIcon className="mr-1 inline-block align-[-0.14em]" /> Étude
                 BizLink
               </Link>
             </div>

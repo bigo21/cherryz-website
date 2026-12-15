@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTACT } from "@/lib/site/site";
 import { useState } from "react";
 import Link from "next/link";
 import { PRIVACY_HREF } from "@/lib/site/legal";
@@ -104,7 +105,11 @@ export default function ContactForm() {
           <h3 className="m-0 font-condensed text-[34px] font-bold">Message envoyé !</h3>
           <p className="mx-auto mt-3 max-w-[400px] font-sans text-[16.5px] leading-[1.55] text-navy/65">
             Merci {firstName}. Notre équipe vous recontacte sous 24h. Pour aller
-            plus vite, réservez directement un créneau ci-contre.
+            plus vite,{" "}
+            <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="font-semibold text-cherry-alt underline underline-offset-4">
+              écrivez-nous sur WhatsApp
+            </a>
+            .
           </p>
           <button
             type="button"

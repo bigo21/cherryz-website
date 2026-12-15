@@ -358,7 +358,7 @@ export default function Home() {
               {QUOTE_LABEL} →
             </Link>
             <Link href="/contact" className={btnGhost}>
-              Préférer un appel →
+              Nous contacter →
             </Link>
           </>
         }
